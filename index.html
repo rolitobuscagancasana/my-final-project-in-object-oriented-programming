@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Banking System – Final Project (C++)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #111827;
+    }
+    header h1 { margin: 0; }
+    .container { max-width: 1000px; margin: auto; padding: 20px; }
+    .card {
+      background: #1f2937;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { border-bottom: 1px solid #374151; padding-bottom: 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .figure {
+      background: #0b1022;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .figure img {
+      width: 100%;
+      display: block;
+    }
+    .figcap {
+      padding: 10px;
+      background: #111827;
+      font-size: 0.9rem;
+    }
+    .code {
+      background: #0b1022;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 14px;
+      overflow: auto;
+    }
+    pre {
+      margin: 0;
+      white-space: pre;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d1d5db;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #374151;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #111827;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 10px 30px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Banking System – Final Project (C++)</h1>
+    <p>Object-Oriented Programming • CCS0023L</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Project Details -->
+    <div class="card">
+      <h2>Project Details</h2>
+      <table>
+        <tr>
+          <th>Student Name</th>
+          <th>ID Number</th>
+          <th>Section</th>
+          <th>Course</th>
+          <th>Project</th>
+        </tr>
+        <tr>
+          <td>Rolito B. Casaña</td>
+          <td>20241000383</td>
+          <td>AC21</td>
+          <td>CCS0023L</td>
+          <td>Final Project – Object-Oriented Programming</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Summary -->
+    <div class="card" id="summary">
+      <h2>Banking System Summary</h2>
+      <p>
+        A simple, console-based C++ program that simulates everyday bank operations: creating accounts, depositing and withdrawing, checking balances, and viewing all accounts via a menu-driven interface.
+      </p>
+      <ul>
+        <li><b>Create account:</b> Account number, holder name, non-negative initial deposit; with input validation.</li>
+        <li><b>Deposit money:</b> Validates account number and positive amount; shows new balance upon success.</li>
+        <li><b>Withdraw money:</b> Validates account number and positive amount; checks sufficient funds and reports errors.</li>
+        <li><b>Check balance:</b> Displays holder and current balance by account number; reports if not found.</li>
+        <li><b>View all accounts:</b> Tabular display of account number, name, and balance; “no accounts” message if empty.</li>
+        <li><b>Exit:</b> Cleanly ends the program with a confirmation message.</li>
+      </ul>
+    </div>
+
+    <!-- Figures -->
+    <div class="card" id="figures">
+      <h2>Program Screenshots and Figures</h2>
+      <div class="grid">
+
+        <div class="figure"><img src="main%20menu.jpg" alt="Main Menu" /><div class="figcap"><b>Figure 1.1 – MAIN MENU</b><br/>Shows the main menu with options.</div></div>
+        <div class="figure"><img src="create%20account%20input.jpg" alt="Create Account Input" /><div class="figcap"><b>Figure 2.1 – CREATE ACCOUNT INPUT</b><br/>Prompts for account number, holder name, and initial deposit.</div></div>
+        <div class="figure"><img src="create%20account%20error.jpg" alt="Create Account Error" /><div class="figcap"><b>Figure 2.2 – CREATE ACCOUNT ERROR</b><br/>Shows error messages when invalid input is entered.</div></div>
+        <div class="figure"><img src="deposit%20money%20input.jpg" alt="Deposit Money Input" /><div class="figcap"><b>Figure 3.1 – DEPOSIT MONEY INPUT</b><br/>User enters account number and deposit amount.</div></div>
+        <div class="figure"><img src="deposit%20error.jpg" alt="Deposit Error" /><div class="figcap"><b>Figure 3.2 – DEPOSIT ERROR</b><br/>Shows if the account number does not exist or deposit input is invalid.</div></div>
+        <div class="figure"><img src="withdraw%20input.jpg" alt="Withdraw Input" /><div class="figcap"><b>Figure 4.1 – WITHDRAW MONEY INPUT</b><br/>Withdrawal prompts and confirmation.</div></div>
+        <div class="figure"><img src="withdraw%20error.jpg" alt="Withdraw Error" /><div class="figcap"><b>Figure 4.2 – WITHDRAW ERROR</b><br/>Shows if the account number does not exist or insufficient funds.</div></div>
+        <div class="figure"><img src="check%20balance.jpg" alt="Check Balance Input" /><div class="figcap"><b>Figure 5.1 – CHECK BALANCE INPUT</b><br/>System asks for account number to view balance.</div></div>
+        <div class="figure"><img src="check%20balance%20error.jpg" alt="Check Balance Error" /><div class="figcap"><b>Figure 5.2 – CHECK BALANCE ERROR</b><br/>Error message if account number is not found.</div></div>
+        <div class="figure"><img src="view%20all%20accounts.jpg" alt="View All Accounts" /><div class="figcap"><b>Figure 6.1 – VIEW ALL ACCOUNTS</b><br/>Shows all accounts in a table format.</div></div>
+        <div class="figure"><img src="view%20accounts%20empty.jpg" alt="View Accounts Empty" /><div class="figcap"><b>Figure 6.2 – VIEW ALL ACCOUNTS EMPTY</b><br/>Shows a message if no accounts exist.</div></div>
+        <div class="figure"><img src="exit%20confirmation.jpg" alt="Exit Confirmation" /><div class="figcap"><b>Figure 7.1 – EXIT CONFIRMATION</b><br/>Shows message when the user selects Exit.</div></div>
+
+      </div>
+    </div>
+
+    <!-- Source Code -->
+    <div class="card" id="source">
+      <h2>C++ Source Code</h2>
+      <div class="code">
+        <pre>
+// Banking System - Console C++ Program
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;limits&gt;
+
+using namespace std;
+
+struct Account {
+    int accountNumber;
+    string name;
+    double balance;
+};
+
+void createAccount(vector&lt;Account&gt;&amp; accounts);
+void depositMoney(vector&lt;Account&gt;&amp; accounts);
+void withdrawMoney(vector&lt;Account&gt;&amp; accounts);
+void checkBalance(const vector&lt;Account&gt;&amp; accounts);
+void viewAllAccounts(const vector&lt;Account&gt;&amp; accounts);
+
+void displayAccountHeader() {
+    cout &lt;&lt; left &lt;&lt; setw(12) &lt;&lt; "Acc Number"
+         &lt;&lt; setw(20) &lt;&lt; "Name"
+         &lt
+
+
